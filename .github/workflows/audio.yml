@@ -19,8 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - name: Prepare public voice bank
+        run: |
+          mkdir -p public-pages/assets/character-voices
+          cp -R assets/character-voices/ready public-pages/assets/character-voices/ready
+          cp index.html .nojekyll public-pages/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: public-pages
       - uses: actions/deploy-pages@v4
         id: deployment
